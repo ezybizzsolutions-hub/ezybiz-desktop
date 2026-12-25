@@ -1,0 +1,15 @@
+{
+  "name": "ezybiz-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "EzyBiz Solutions Windows Desktop Client (Tauri v2 wrapper for Billing, Tailoring, and GameDesk)",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "icons": "tauri icon src-tauri/app-icon.png"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0"
+  }
+}

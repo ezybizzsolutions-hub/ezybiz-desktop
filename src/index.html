@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EzyBiz Solutions — Desktop Launcher</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --bg-2: #1e293b;
+        --card: rgba(255, 255, 255, 0.05);
+        --card-hover: rgba(255, 255, 255, 0.09);
+        --border: rgba(255, 255, 255, 0.12);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --green: #10b981;
+        --amber: #c6a16e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.18), transparent 36%),
+          radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.16), transparent 38%),
+          linear-gradient(155deg, #0b1120 0%, #0f172a 55%, #172033 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 24px;
+        user-select: none;
+      }
+
+      .shell {
+        width: 100%;
+        max-width: 940px;
+      }
+
+      .header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .logo {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #0f172a, #312e81);
+        border: 2px solid #6366f1;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: -0.04em;
+        box-shadow: 0 10px 28px rgba(99, 102, 241, 0.25);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.65rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #d1fae5;
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        border-radius: 999px;
+        padding: 6px 14px;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #10b981;
+      }
+
+      .status-pill.offline {
+        color: #fecaca;
+        background: rgba(239, 68, 68, 0.14);
+        border-color: rgba(239, 68, 68, 0.4);
+      }
+
+      .status-pill.offline .status-dot {
+        background: #ef4444;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        text-align: left;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px;
+        color: inherit;
+        cursor: pointer;
+        transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 205px;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        background: var(--card-hover);
+      }
+
+      .card.billing:hover {
+        border-color: rgba(56, 189, 248, 0.65);
+      }
+
+      .card.tailoring:hover {
+        border-color: rgba(198, 161, 110, 0.72);
+      }
+
+      .card.gaming:hover {
+        border-color: rgba(52, 211, 153, 0.68);
+      }
+
+      .badge {
+        align-self: flex-start;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+
+      .billing .badge {
+        background: rgba(56, 189, 248, 0.16);
+        color: #7dd3fc;
+      }
+
+      .tailoring .badge {
+        background: rgba(198, 161, 110, 0.2);
+        color: #f3dfc1;
+      }
+
+      .gaming .badge {
+        background: rgba(52, 211, 153, 0.16);
+        color: #6ee7b7;
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.5;
+        flex: 1;
+      }
+
+      .cta {
+        font-size: 0.86rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #ffffff;
+      }
+
+      .footer {
+        margin-top: 22px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.09);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        color: #cbd5e1;
+      }
+
+      .toggle input {
+        width: 15px;
+        height: 15px;
+        accent-color: #38bdf8;
+      }
+
+      .portal-link {
+        background: none;
+        border: none;
+        color: #7dd3fc;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .portal-link:hover {
+        text-decoration: underline;
+      }
+
+      .hint {
+        margin-top: 14px;
+        text-align: center;
+        font-size: 0.78rem;
+        color: #64748b;
+      }
+
+      @media (max-width: 780px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .card {
+          min-height: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div class="brand">
+          <div class="logo">EB</div>
+          <div>
+            <h1>EzyBiz Solutions</h1>
+            <p class="subtitle">Choose your business workspace to launch</p>
+          </div>
+        </div>
+        <div id="net-pill" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="net-text">Online</span>
+        </div>
+      </header>
+
+      <section class="grid" aria-label="EzyBiz Applications">
+        <button class="card billing" data-app="billing" data-url="https://billing.ezybizsolutions.in">
+          <span class="badge">Retail &amp; POS</span>
+          <h2>Billing SaaS</h2>
+          <p>Fast bills, GST slabs, UPI QR, Udhar Khata, WhatsApp receipts &amp; offer posters.</p>
+          <span class="cta">Launch Billing →</span>
+        </button>
+
+        <button class="card tailoring" data-app="tailoring" data-url="https://tailoring.ezybizsolutions.in">
+          <span class="badge">Boutique &amp; Atelier</span>
+          <h2>Tailoring SaaS</h2>
+          <p>Measurements, stitching orders, delivery stages, fabric photos &amp; boutique billing.</p>
+          <span class="cta">Launch Tailoring →</span>
+        </button>
+
+        <button class="card gaming" data-app="gaming" data-url="https://gaming.ezybizsolutions.in">
+          <span class="badge">PS5 &amp; Pool Cafe</span>
+          <h2>GameDesk</h2>
+          <p>Live timers, alarms, advance bookings, snacks inventory &amp; quick counter bills.</p>
+          <span class="cta">Launch GameDesk →</span>
+        </button>
+      </section>
+
+      <footer class="footer">
+        <label class="toggle">
+          <input type="checkbox" id="auto-launch" />
+          <span>Remember &amp; auto-open my last app next time</span>
+        </label>
+        <button type="button" class="portal-link" data-app="main" data-url="https://ezybizsolutions.in">
+          Open EzyBiz Main Portal →
+        </button>
+      </footer>
+
+      <p class="hint">
+        Tip: Use the <strong>Switch App</strong> menu at the top anytime to jump between Billing, Tailoring, GameDesk, or this launcher.
+      </p>
+    </main>
+
+    <script>
+      (function () {
+        const LAST_KEY = "ezybiz_desktop_last_app";
+        const AUTO_KEY = "ezybiz_desktop_auto_launch";
+
+        const netPill = document.getElementById("net-pill");
+        const netText = document.getElementById("net-text");
+        function syncNet() {
+          const on = navigator.onLine;
+          netPill.classList.toggle("offline", !on);
+          netText.textContent = on ? "Online" : "Offline";
+        }
+        window.addEventListener("online", syncNet);
+        window.addEventListener("offline", syncNet);
+        syncNet();
+
+        const autoBox = document.getElementById("auto-launch");
+        const autoEnabled = localStorage.getItem(AUTO_KEY) === "1";
+        autoBox.checked = autoEnabled;
+        autoBox.addEventListener("change", () => {
+          localStorage.setItem(AUTO_KEY, autoBox.checked ? "1" : "0");
+        });
+
+        // Allow skipping auto-redirect when user explicitly returned to launcher via menu
+        const params = new URLSearchParams(window.location.search);
+        const stayHome = params.get("home") === "1";
+        const lastUrl = localStorage.getItem(LAST_KEY);
+        if (!stayHome && autoEnabled && lastUrl && lastUrl.startsWith("https://")) {
+          window.location.replace(lastUrl);
+          return;
+        }
+
+        document.querySelectorAll("[data-url]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const url = el.getAttribute("data-url");
+            const app = el.getAttribute("data-app");
+            if (app && app !== "main" && url) {
+              localStorage.setItem(LAST_KEY, url);
+            }
+            if (url) {
+              window.location.href = url;
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
