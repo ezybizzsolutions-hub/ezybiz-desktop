@@ -1,7 +1,7 @@
 {
   "name": "ezybiz-desktop",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "EzyBiz Solutions Windows Desktop Client (Tauri v2 wrapper for Billing, Tailoring, and GameDesk)",
   "scripts": {
     "tauri": "tauri",
